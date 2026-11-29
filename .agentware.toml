@@ -1,0 +1,2 @@
+track = "developer-workflow"
+pitch = "An unattended PR first reviewer: reads, risk-scores, tests and reviews every new pull request — with every action gated by policy enforced in code."
