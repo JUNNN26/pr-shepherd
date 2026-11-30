@@ -30,19 +30,29 @@ Built for Agentware 2026, track 5 (Developer Workflow).
 ## Run it (under 15 minutes)
 
 ```bash
-git clone <this repo> && cd pr-shepherd
+git clone https://github.com/JUNNN26/pr-shepherd && cd pr-shepherd
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env   # fill in the keys below
-.venv/bin/python -m src.main --repo owner/name --pr 1 --once
+.venv/bin/python -m src.main --repo owner/name --pr 1 --once \
+  --test-command ".venv/bin/python -m pytest -q"
 ```
+
+> The `--test-command` matters: the sandbox runs the PR repo's own test
+> suite, and the Python that runs it must have pytest. Point it at the
+> venv Python you just created (on this machine the system `python3`
+> has no pytest). With placeholder keys the run ends with a clean,
+> traced error instead of a full review — fill in real keys for a live run.
 
 Keys needed (all free tiers work):
 - `GITHUB_TOKEN` — a fine-grained PAT with read/write on the *sandbox* repo only.
 - One LLM key: `GROQ_API_KEY`, `OPENROUTER_API_KEY`, or `GEMINI_API_KEY`
   (any OpenAI-compatible endpoint works; set `LLM_BASE_URL` / `LLM_MODEL`).
 
-A demo sandbox repo and sample PRs are described in `AGENT.md`, so a judge never
-needs to touch a real project or hand over personal credentials.
+A demo project lives in `demo/sandbox-repo/` (one module, three tests).
+No GitHub writes are needed to see a full run: `tests/dry_runs.py`
+builds fresh local PRs from it (one clean, one high-risk, a kill-switch
+run and an LLM-failure run) and exercises the whole loop — clone, test,
+review, policy gate, post — with traces in `traces/dry-runs/`.
 
 ## Live status
 

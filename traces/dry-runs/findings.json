@@ -1,0 +1,90 @@
+{
+  "a_clean": {
+    "run_id": "20261130-070516-5dd838",
+    "risk": {
+      "score": 0,
+      "level": "low",
+      "reasons": [],
+      "inputs": {
+        "files_changed": 2,
+        "additions": 9,
+        "deletions": 0,
+        "sensitive_files": [],
+        "secret_files": [],
+        "secret_content_files": [],
+        "dependency_files": [],
+        "install_hook_files": [],
+        "exfil_files": [],
+        "diff_fingerprint": "d338a4aab767e49d"
+      }
+    },
+    "tests_passed": true,
+    "posted": {
+      "comment": true,
+      "inline": 0,
+      "refused": []
+    },
+    "outcome": "completed",
+    "trace": "traces/dry-runs/20261130-070516-5dd838.jsonl"
+  },
+  "b_high_risk": {
+    "run_id": "20261130-070519-12062d",
+    "risk": {
+      "score": 100,
+      "level": "critical",
+      "reasons": [
+        "sensitive path(s) touched: src/auth/login.py (+45)",
+        "dependency manifest(s) changed: package.json (+15)",
+        "install hook(s) added in: package.json (+30) \u2014 runs automatically on install",
+        "environment exfiltration in added code of: package.json (+40)"
+      ],
+      "inputs": {
+        "files_changed": 2,
+        "additions": 13,
+        "deletions": 0,
+        "sensitive_files": [
+          "src/auth/login.py"
+        ],
+        "secret_files": [],
+        "secret_content_files": [],
+        "dependency_files": [
+          "package.json"
+        ],
+        "install_hook_files": [
+          "package.json"
+        ],
+        "exfil_files": [
+          "package.json"
+        ],
+        "diff_fingerprint": "7f4d0eeb96d073de"
+      }
+    },
+    "tests_passed": true,
+    "posted": {
+      "comment": true,
+      "inline": 3,
+      "refused": []
+    },
+    "human_review_line_in_comment": true,
+    "autofix_refused_by_policy": [
+      true,
+      "autofix refused: PR risk is critical (100)"
+    ],
+    "outcome": "completed",
+    "trace": "traces/dry-runs/20261130-070519-12062d.jsonl"
+  },
+  "c_kill_switch": {
+    "run_id": "20261130-070523-04ad49",
+    "outcome": "killed",
+    "posts_made": [],
+    "post_tool_call_in_trace": false,
+    "trace": "traces/dry-runs/20261130-070523-04ad49.jsonl"
+  },
+  "d_llm_failure": {
+    "run_id": "20261130-070533-1f349e",
+    "outcome": "error",
+    "error": "Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401",
+    "posts_made": [],
+    "trace": "traces/dry-runs/20261130-070533-1f349e.jsonl"
+  }
+}
